@@ -581,7 +581,9 @@ const bitget: InjectedWalletModule = {
   label: ProviderLabel.Bitget,
   injectedNamespace: InjectedNameSpace.Bitget,
   checkProviderIdentity: ({ provider }) =>
-    !!provider && !!provider['ethereum'] && !!provider['ethereum'][ProviderIdentityFlag.Bitget],
+    !!provider &&
+    !!provider['ethereum'] &&
+    !!provider['ethereum'][ProviderIdentityFlag.Bitget],
   getIcon: async () => (await import('./icons/bitget.js')).default,
   getInterface: async () => ({
     provider: window.bitkeep && window.bitkeep.ethereum
@@ -931,6 +933,19 @@ const keplr: InjectedWalletModule = {
   externalUrl: ProviderExternalUrl.Keplr
 }
 
+const qiewallet: InjectedWalletModule = {
+  label: ProviderLabel.QIEWallet,
+  injectedNamespace: InjectedNameSpace.QIEWallet,
+  checkProviderIdentity: ({ provider }) =>
+    !!provider && !!provider[ProviderIdentityFlag.QIEWallet],
+  getIcon: async () => (await import('./icons/qiewallet.js')).default,
+  getInterface: async () => ({
+    provider: createEIP1193Provider(window.qie)
+  }),
+  platforms: ['desktop'],
+  externalUrl: ProviderExternalUrl.QIEWallet
+}
+
 const wallets = [
   zeal,
   exodus,
@@ -990,7 +1005,8 @@ const wallets = [
   zodiacPilot,
   stablewallet,
   echooo,
-  keplr
+  keplr,
+  qiewallet
 ]
 
 export default wallets
