@@ -2,6 +2,7 @@ import {
   formatEther,
   fromHex,
   hexToBigInt,
+  isAddress as viemIsAddress,
   numberToHex,
   parseEther
 } from 'viem'
@@ -9,7 +10,7 @@ import type { Address, Chain } from './types.js'
 import type { Chain as ViemChain } from 'viem'
 
 export const isAddress = (address: string): address is Address => {
-  return isAddress(address)
+  return viemIsAddress(address)
 }
 
 export const weiHexToEth = (wei: `0x${string}`): string => {
@@ -28,7 +29,13 @@ export const ethToWeiBigInt = (eth: string | number): bigint => {
     throw new Error('eth must be a string or number value')
   }
 
-  const ethString = typeof eth === 'number' ? eth.toString() : eth
+  let ethString: string
+  if (typeof eth === 'number') {
+    const raw = eth.toString()
+    ethString = /[eE]/.test(raw) ? eth.toFixed(18).replace(/\.?0+$/, '') : raw
+  } else {
+    ethString = eth
+  }
 
   return parseEther(ethString)
 }
