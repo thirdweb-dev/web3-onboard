@@ -931,6 +931,21 @@ const keplr: InjectedWalletModule = {
   externalUrl: ProviderExternalUrl.Keplr
 }
 
+const pythoPro: InjectedWalletModule = {
+  label: ProviderLabel.PythoPro,
+  injectedNamespace: InjectedNameSpace.PythoPro,
+  checkProviderIdentity: ({ provider }) =>
+    !!provider &&
+    !!provider['ethereum'] &&
+    !!provider['ethereum'][ProviderIdentityFlag.PythoPro],
+  getIcon: async () => (await import('./icons/pythopro.js')).default,
+  getInterface: async () => ({
+    provider: window.pythopro && window.pythopro.ethereum
+  }),
+  platforms: ['all'],
+  externalUrl: ProviderExternalUrl.PythoPro
+}
+
 const wallets = [
   zeal,
   exodus,
@@ -990,7 +1005,8 @@ const wallets = [
   zodiacPilot,
   stablewallet,
   echooo,
-  keplr
+  keplr,
+  pythoPro
 ]
 
 export default wallets

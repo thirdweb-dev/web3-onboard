@@ -72,7 +72,8 @@ export enum ProviderIdentityFlag {
   ZodiacPilot = 'isZodiacPilot',
   StableWallet = 'isStableWallet',
   Echooo = 'isEchooo',
-  Keplr = 'keplr'
+  Keplr = 'keplr',
+  PythoPro = 'isPythoPro'
 }
 
 /**
@@ -103,7 +104,8 @@ export enum ProviderExternalUrl {
   Rabby = 'https://rabby.io',
   ZodiacPilot = 'https://pilot.gnosisguild.org/',
   Echooo = 'https://www.echooo.xyz',
-  Keplr = 'https://www.keplr.app/download'
+  Keplr = 'https://www.keplr.app/download',
+  PythoPro = 'https://pythopro.com'
 }
 
 export enum ProviderLabel {
@@ -167,7 +169,8 @@ export enum ProviderLabel {
   ZodiacPilot = 'Zodiac Pilot',
   StableWallet = 'StableWallet',
   Echooo = 'Echooo',
-  Keplr = 'Keplr'
+  Keplr = 'Keplr',
+  PythoPro = 'Pytho Pro'
 }
 
 export interface MeetOneProvider extends ExternalProvider {
@@ -205,7 +208,8 @@ export enum InjectedNameSpace {
   SubWallet = 'SubWallet',
   Kayros = 'kayros',
   FoxWallet = 'foxwallet',
-  Echooo = 'echooo'
+  Echooo = 'echooo',
+  PythoPro = 'pythopro'
 }
 
 export interface CustomWindow extends Window {
@@ -256,6 +260,9 @@ export interface CustomWindow extends Window {
   kayros: InjectedProvider
   foxwallet: InjectedProvider
   echooo: {
+    ethereum: InjectedProvider
+  }
+  pythopro: {
     ethereum: InjectedProvider
   }
 }
